@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<title>Buy it for me (test)</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script data-goatcounter="https://ilewa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+try{var q=new URLSearchParams(location.search),k=["utm_source","utm_medium","utm_campaign","utm_content"];
+if(q.get("utm_source")&&!sessionStorage.getItem("ft")){var o={};k.forEach(function(x){o[x]=(q.get(x)||"").slice(0,120)});sessionStorage.setItem("ft",JSON.stringify(o))}}catch(e){}
+</script>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem}label{display:block;margin-top:1rem}input,textarea{width:100%;font:inherit;padding:.5rem;box-sizing:border-box}button,.btn{display:inline-block;margin-top:1rem;padding:.8rem 1.2rem;font:inherit}</style>
+<style>#sent{display:none}#sent:target{display:block}#sent:target + form{display:none}</style>
+</head><body>
+<p><a href="/">ILEWA</a> · <a href="/edit/">The edit</a> · <a href="/request/">Buy it for me</a></p>
+<h1>Let's get it to you.</h1>
+<div id="sent" role="status">
+  <p>Your request is in. Expect your quote by email within 48 hours. Nothing is charged unless you accept it.</p>
+  <p><a href="/edit/">While you wait, see this week's edit →</a></p>
+</div>
+<form name="request" method="POST" action="/request/#sent"
+      data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="request">
+  <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+  <input type="hidden" name="brand" id="f-brand">
+  <input type="hidden" name="piece" id="f-piece">
+  <input type="hidden" name="edit" id="f-edit">
+  <input type="hidden" name="utm_source" id="f-utm_source">
+  <input type="hidden" name="utm_medium" id="f-utm_medium">
+  <input type="hidden" name="utm_campaign" id="f-utm_campaign">
+  <input type="hidden" name="utm_content" id="f-utm_content">
+
+  <label for="piece_url">Link to the piece</label>
+  <input id="piece_url" name="piece_url" type="url" required placeholder="https://">
+
+  <label for="size_colour">Size and colour</label>
+  <input id="size_colour" name="size_colour" required placeholder="UK 12, indigo">
+
+  <label for="zip">US ZIP code it ships to</label>
+  <input id="zip" name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" required>
+
+  <label for="email">Email for your quote</label>
+  <input id="email" name="email" type="email" autocomplete="email" required>
+
+  <label for="notes">Anything else? (optional)</label>
+  <textarea id="notes" name="notes" rows="3" placeholder="A date you need it by, fit questions"></textarea>
+
+  <button type="submit" data-goatcounter-click="request-submit">Quote me the landed cost</button>
+  <p>No payment now. You'll see the full price before you decide.</p>
+</form>
+<script>
+try{var q=new URLSearchParams(location.search),ft=JSON.parse(sessionStorage.getItem("ft")||"{}");
+["brand","piece","edit"].forEach(function(x){if(q.get(x))document.getElementById("f-"+x).value=q.get(x).slice(0,120)});
+["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(x){document.getElementById("f-"+x).value=(q.get(x)||ft[x]||"").slice(0,120)});
+if(q.get("url"))document.getElementById("piece_url").value=q.get("url").slice(0,500)}catch(e){}
+</script>
+</body></html>
